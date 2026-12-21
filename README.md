@@ -1,6 +1,6 @@
 # Jason Shang · 尚家璇
 
-首页视觉和交互改编自 [Duong Phu Dong 的 Brutalist Portfolio](https://github.com/DongDuong2001/brutalist-portfolio-dong/tree/5a34e79f8c4c3db82e3e843c51ae3090cd37cf32)，沿用其黑红网格、档案式首屏、切角组件、移动导航和滚动文字。保留 [Techfolio](https://github.com/brittnebaila/techfolio) 的 Next.js App Router、项目数据模型及静态详情路由。两份上游 MIT 版权声明均见 LICENSE。个人资料、插画和简历为本网站专用内容。
+首页视觉和交互改编自 [Duong Phu Dong 的 Brutalist Portfolio](https://github.com/DongDuong2001/brutalist-portfolio-dong/tree/5a34e79f8c4c3db82e3e843c51ae3090cd37cf32)，沿用其黑红网格、档案式首屏、切角组件和斜纹分隔线。保留 [Techfolio](https://github.com/brittnebaila/techfolio) 的 Next.js App Router、项目数据模型及静态详情路由。两份上游 MIT 版权声明均见 LICENSE。个人资料、插画和简历为本网站专用内容。
 
 ## 本地运行
 
@@ -16,14 +16,20 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| app/page.tsx | 首屏、工作经历、教育与研究成果的展示 |
+| app/page.tsx | 首页 `/`，单屏展示全栈工程师介绍和工作入口 |
+| app/features.json | 项目栏目暂时关闭。将 `projectsEnabled` 改为 `true` 并重新构建，可恢复导航、项目列表和详情页。 |
+| app/work/page.tsx | 工作页 `/work/`，展示工作与实习经历 |
+| app/projects/page.tsx | 项目页 `/projects/`，展示精选项目并链接到详情页 |
 | app/profile.ts | 联系方式、年龄、工作与实习经历、技能、教育和荣誉 |
 | app/projects/project-data.ts | 项目列表与详情，visible 设为 false 可以隐藏某项 |
-| app/ui.tsx | 主题、导航、联系窗口、相册与技能键盘 |
+| app/ui.tsx | 主题、导航、生活相册、联系窗口与头像交互 |
+| public/album/ | 首页的 FINCH（生活记录）和 JEFF（宠物日常）分别使用相册前两张照片。用自己的 WebP 照片替换 life.webp 和 pet.webp，在 app/ui.tsx 的 photos 里更新图片说明或追加照片，然后重新构建。 |
 | public/avatar-placeholder.svg | 首页临时头像。换照片时将正方形图片放在 public 下，修改 app/ui.tsx 中 Portrait 的图片路径和替代文本，并同步修改头像测试。 |
 | public/ | 站内插画与 resume.pdf |
 | scripts/sync-cv.mjs | 根据网站资料生成打印稿 resume.html 和黑白预览数据 references/cv.js |
 | scripts/print-cv.mjs | 用本机 Chrome 将打印稿导出为 public/resume.pdf |
+
+相册暂用 Unsplash 的[湖畔风景](https://images.unsplash.com/photo-1470770841072-f978cf4d019e)和[猫咪](https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba)作为示例，遵循 [Unsplash License](https://unsplash.com/license)。
 
 ## 简历与黑白预览
 

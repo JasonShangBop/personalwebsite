@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import "@fontsource-variable/inter/index.css";
 import "./globals.css";
 import { Header, Contact } from "./ui";
-import { ArrowUp } from "lucide-react";
+import { Github } from "lucide-react";
 export const metadata: Metadata = {
   title: {
-    default: "尚家璇 Jason Shang · 前端开发与 AI 应用",
+    default: "尚家璇 Jason Shang · 全栈开发与 AI 应用",
     template: "%s · 尚家璇 Jason Shang",
   },
   description:
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-CN" suppressHydrationWarning data-scroll-behavior="smooth">
+    <html lang="zh-CN" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -22,15 +22,24 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           }}
         />
       </head>
-      <body id="top">
+      <body>
         <Header />
         {children}
         <footer className="wrap">
           <span>© 2026 JASON SHANG</span>
-          <Contact />
-          <a href="#top">
-            回到顶部 <ArrowUp size={16} />
-          </a>
+          <div className="footerActions">
+            <a
+              className="footerIcon"
+              aria-label="GitHub"
+              title="GitHub"
+              href="https://github.com/JasonShangBop"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Github size={21} />
+            </a>
+            <Contact />
+          </div>
         </footer>
       </body>
     </html>

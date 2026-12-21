@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import features from "../../features.json";
 import { getProjectBySlug, projects } from "../project-data";
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -8,26 +9,34 @@ export function generateStaticParams() {
 import { ArrowLeft, ArrowRight } from "lucide-react";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
+  if (!features.projectsEnabled) return {};
   const p = getProjectBySlug((await params).slug);
   return { title: p?.title, description: p?.cardSummary };
 }
 export default async function Project({ params }: Props) {
+  if (!features.projectsEnabled) notFound();
   const project = getProjectBySlug((await params).slug);
   if (!project) notFound();
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   return (
     <main className="wrap article">
       <div>
-        <Link className="back" href="/#projects">
+        <Link className="back" href="/projects/">
           <ArrowLeft size={16} />
           精选项目
         </Link>
-        <article id="overview">
+        <article>
           <p className="kicker">{project.category}</p>
           <h1>{project.title}</h1>
           <p>{project.summary}</p>
           {project.links?.map(({ href, label }) => (
-            <a className="sourceLink" href={href} key={href} target="_blank" rel="noopener noreferrer">
+            <a
+              className="sourceLink"
+              href={href}
+              key={href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {label} ↗
             </a>
           ))}
@@ -53,7 +62,7 @@ export default async function Project({ params }: Props) {
             ))}
           </ol>
           {project.sections.map((s, i) => (
-            <section key={s.title} id={"part" + i}>
+            <section key={s.title}>
               <h2>
                 <small>0{i + 1}</small>
                 {s.title}
@@ -79,12 +88,15 @@ export default async function Project({ params }: Props) {
         </Link>
       </div>
       <aside>
-        <strong>本页目录</strong>
-        <a href="#overview">项目概览</a>
-        {project.sections.map((s, i) => (
-          <a key={s.title} href={"#part" + i}>
-            {s.title}
-          </a>
+        <strong>精选项目</strong>
+        {projects.map(({ slug, shortTitle }) => (
+          <Link
+            key={slug}
+            href={"/projects/" + slug + "/"}
+            aria-current={slug === project.slug ? "page" : undefined}
+          >
+            {shortTitle}
+          </Link>
         ))}
       </aside>
     </main>

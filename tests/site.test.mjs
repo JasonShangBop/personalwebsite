@@ -24,7 +24,7 @@ test("每个公开项目都有唯一的静态路径、封面和案例内容", ()
   }
   assert.equal(getProjectBySlug("unknown"), undefined);
 });
-test("实习资料、技能键盘与联系信息完整", () => {
+test("实习资料、技术栈与联系信息完整", () => {
   assert.ok(experience.every((e) => e.project && e.text && e.name));
   assert.equal(new Set(skills.map((s) => s[0])).size, skills.length);
   assert.ok(skills.every(([label, text]) => label && text));
@@ -37,7 +37,7 @@ test("下载版简历、占位头像和相册资源可用", () => {
   );
   for (const name of ["avatar-placeholder", "ridges", "contour"])
     assert.match(readFileSync("public/" + name + ".svg", "utf8"), /^<svg\b/);
-  for (const name of ["jason", "court", "forest"])
+  for (const name of ["jason", "court", "forest", "album/life", "album/pet"])
     assert.equal(
       readFileSync("public/" + name + ".webp").toString("ascii", 8, 12),
       "WEBP",

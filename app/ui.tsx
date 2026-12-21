@@ -1,45 +1,37 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { useSelectedLayoutSegment } from "next/navigation";
 import Image from "next/image";
 import {
-  ArrowUpRight,
-  ArrowRight,
   ArrowLeft,
+  ArrowRight,
+  Contrast,
+  Film,
   X,
-  Menu,
-  Moon,
-  Sun,
   Copy,
   Mail,
   Check,
-  Images,
-  House,
-  FolderKanban,
-  Boxes,
-  Milestone,
-  UserRound,
-  Download,
 } from "lucide-react";
-import { email, phone, skills } from "./profile";
+import { email, phone } from "./profile";
+import features from "./features.json";
 
 const navItems = [
-  { label: "首页", href: "#home", icon: House },
-  { label: "项目", href: "#projects", icon: FolderKanban },
-  { label: "技能", href: "#skills", icon: Boxes },
-  { label: "经历", href: "#experience", icon: Milestone },
-  { label: "关于", href: "#about", icon: UserRound },
+  { label: "首页", segment: null },
+  { label: "工作", segment: "work" },
+  ...(features.projectsEnabled ? [{ label: "项目", segment: "projects" }] : []),
 ];
 
 function Popup({
   children,
   title,
   close,
+  onKeyDown,
 }: {
   children: React.ReactNode;
   title: string;
   close: () => void;
+  onKeyDown?: React.KeyboardEventHandler<HTMLDialogElement>;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -51,6 +43,7 @@ function Popup({
     <dialog
       ref={ref}
       aria-label={title}
+      onKeyDown={onKeyDown}
       onCancel={close}
       onClick={(e) => {
         if (e.target === ref.current) close();
@@ -65,6 +58,100 @@ function Popup({
     </dialog>
   );
 }
+const photos = [
+  {
+    src: "/album/life.webp",
+    name: "FINCH",
+    reward: "$1,024",
+    label: "生活记录",
+    alt: "群山环绕的湖边小屋",
+  },
+  {
+    src: "/album/pet.webp",
+    name: "JEFF",
+    reward: "$404",
+    label: "宠物日常",
+    alt: "看向镜头的猫咪",
+  },
+];
+
+export function Album() {
+  const [index, setIndex] = useState<number | null>(null);
+  const photo = index === null ? null : photos[index];
+  function step(delta: number) {
+    setIndex((i) =>
+      i === null ? null : (i + delta + photos.length) % photos.length,
+    );
+  }
+  return (
+    <>
+      <div className="albumLinks">
+        {photos.slice(0, 2).map(({ src, name, label, reward }, i) => (
+          <button
+            className="chamfer"
+            key={src}
+            aria-haspopup="dialog"
+            onClick={() => setIndex(i)}
+          >
+            <span className="wanted" aria-hidden="true">
+              WANTED
+            </span>
+            <strong>{name}</strong>
+            <span className="albumLabel">{label}</span>
+            <span className="reward" aria-hidden="true">
+              REWARD <b>{reward}</b>
+            </span>
+          </button>
+        ))}
+      </div>
+      {photo && index !== null && (
+        <Popup
+          title="生活相册"
+          close={() => setIndex(null)}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") step(-1);
+            if (event.key === "ArrowRight") step(1);
+          }}
+        >
+          <div className="viewer">
+            <h2>
+              <Film size={20} /> {photo.name}
+            </h2>
+            <div className="photoFrame">
+              <Image
+                key={photo.src}
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                loading="eager"
+              />
+            </div>
+            <div className="photoControls">
+              <button
+                className="round"
+                aria-label="上一张"
+                onClick={() => step(-1)}
+              >
+                <ArrowLeft size={19} />
+              </button>
+              <span aria-live="polite" aria-atomic="true">
+                {photo.label}　{index + 1} / {photos.length}
+              </span>
+              <button
+                className="round"
+                aria-label="下一张"
+                onClick={() => step(1)}
+              >
+                <ArrowRight size={19} />
+              </button>
+            </div>
+          </div>
+        </Popup>
+      )}
+    </>
+  );
+}
+
 export function Contact() {
   const [open, setOpen] = useState(false),
     [status, setStatus] = useState("");
@@ -79,13 +166,15 @@ export function Contact() {
   return (
     <>
       <button
-        className="contact"
+        className="footerIcon"
+        aria-label="联系我"
+        title="联系我"
         onClick={() => {
           setOpen(true);
           setStatus("");
         }}
       >
-        联系我 <ArrowUpRight size={17} />
+        <Mail size={22} />
       </button>
       {open && (
         <Popup title="联系我" close={() => setOpen(false)}>
@@ -113,39 +202,10 @@ export function Contact() {
 }
 
 export function Header() {
-  const path = usePathname();
-  const [section, select] = useState("#home"),
-    [expanded, expand] = useState(false);
-  useEffect(() => {
-    function update() {
-      const current = navItems
-        .filter(
-          (item) =>
-            (document.querySelector(item.href)?.getBoundingClientRect().top ??
-              Infinity) <=
-            window.innerHeight * 0.35,
-        )
-        .pop();
-      select(
-        window.scrollY + innerHeight >=
-          document.documentElement.scrollHeight - 3
-          ? "#about"
-          : (current?.href ?? "#home"),
-      );
-    }
-    function escape(e: KeyboardEvent) {
-      if (e.key === "Escape") expand(false);
-    }
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("keydown", escape);
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("keydown", escape);
-      window.removeEventListener("resize", update);
-    };
-  }, [path]);
+  const activeSegment = useSelectedLayoutSegment();
+  const activeIndex = navItems.findIndex(
+    (item) => item.segment === activeSegment,
+  );
   function theme() {
     const d = document.documentElement;
     d.dataset.theme = d.dataset.theme === "light" ? "dark" : "light";
@@ -156,93 +216,54 @@ export function Header() {
   return (
     <header>
       <div className="wrap bar">
-        <Link className="logo" href="/#home" onClick={() => expand(false)}>
+        <Link className="logo" href="/" aria-label="Jason Shang 首页">
+          <svg viewBox="0 0 62 36" width="55" height="32" aria-hidden="true">
+            <g transform="translate(8 1) skewX(-12)">
+              <path
+                fill="var(--fill)"
+                d="M5 0H24V27L17 34H6L0 28V19H9V26H15V8H5Z"
+              />
+              <path
+                fill="currentColor"
+                d="M34 0H54V8H36V13H48L54 19V27L47 34H26V26H45V21H33L27 15V7Z"
+              />
+            </g>
+          </svg>
           <span>JASON</span>
           <strong>SHANG</strong>
         </Link>
-        <nav aria-label="主导航" className={expanded ? "open" : ""}>
-          {navItems.map(({ href, label }, i) => (
-            <a
-              key={href}
-              href={"/" + href}
-              aria-current={
-                (path === "/" ? section : "#projects") === href
-                  ? "location"
-                  : undefined
-              }
-              onClick={() => expand(false)}
+        <nav
+          aria-label="主导航"
+          style={
+            {
+              "--tabs": navItems.length,
+              "--index": activeIndex,
+            } as CSSProperties
+          }
+        >
+          {navItems.map(({ label, segment }) => (
+            <Link
+              key={label}
+              href={segment ? "/" + segment + "/" : "/"}
+              aria-current={segment === activeSegment ? "page" : undefined}
             >
-              <small aria-hidden="true">0{i + 1}</small> {label}
-            </a>
+              {label}
+            </Link>
           ))}
-          <Link
-            className="menuContact"
-            href="/#contact"
-            onClick={() => expand(false)}
-          >
-            <small aria-hidden="true">06</small> 联系方式
-          </Link>
         </nav>
-        <div className="tools">
-          <button
-            className="round theme"
-            aria-label="切换明暗主题"
-            onClick={theme}
-          >
-            <Sun className="sun" size={21} />
-            <Moon className="moon" size={20} />
-          </button>
-          <Contact />
-          <a
-            className="btn primary chamfer"
-            href="/resume.pdf"
-            download="尚家璇-个人简历.pdf"
-          >
-            <Download size={16} /> 下载简历
-          </a>
-          <button
-            className="round menu"
-            aria-label="导航菜单"
-            aria-expanded={expanded}
-            onClick={() => expand(!expanded)}
-          >
-            {expanded ? <X /> : <Menu />}
-          </button>
-        </div>
+        <button
+          className="round theme"
+          aria-label="切换明暗主题"
+          title="切换明暗主题"
+          onClick={theme}
+        >
+          <Contrast size={19} />
+        </button>
       </div>
-      <nav className="tabs" aria-label="快捷导航">
-        {navItems.map(({ href, label, icon: Icon }) => (
-          <a
-            key={href}
-            href={"/" + href}
-            onClick={() => expand(false)}
-            aria-current={
-              (path === "/" ? section : "#projects") === href
-                ? "location"
-                : undefined
-            }
-          >
-            <Icon size={21} />
-            {label}
-          </a>
-        ))}
-      </nav>
     </header>
   );
 }
 
-const album = [
-  [
-    "court",
-    "球场上的我",
-    "本科时，我在河北经贸大学信息技术学院篮球队打球，也当过队长。",
-  ],
-  [
-    "forest",
-    "从山林到实验室",
-    "大黑山就在大连大学附近。读研时，我研究过怎么识别巡检照片里远处的小火点。",
-  ],
-];
 export function Portrait() {
   const [wave, setWave] = useState(false);
   useEffect(() => {
@@ -266,75 +287,5 @@ export function Portrait() {
       />
       {wave && <span role="status">你好呀！</span>}
     </button>
-  );
-}
-
-export function Album() {
-  const [index, setIndex] = useState<number | null>(null);
-  return (
-    <>
-      <button
-        className="albumLink"
-        aria-label="打开生活相册"
-        onClick={() => setIndex(0)}
-      >
-        <Images size={17} /> 看看相册
-      </button>
-      {index !== null && (
-        <Popup title="生活相册" close={() => setIndex(null)}>
-          <Image
-            className="album"
-            width={500}
-            height={500}
-            src={"/" + album[index][0] + ".webp"}
-            alt={album[index][1]}
-          />
-          <h2>{album[index][1]}</h2>
-          <p>{album[index][2]}</p>
-          <div className="pager">
-            <button
-              className="round"
-              aria-label="上一张"
-              onClick={() =>
-                setIndex((index + album.length - 1) % album.length)
-              }
-            >
-              <ArrowLeft />
-            </button>
-            <span aria-live="polite">
-              {index + 1} / {album.length}
-            </span>
-            <button
-              className="round"
-              aria-label="下一张"
-              onClick={() => setIndex((index + 1) % album.length)}
-            >
-              <ArrowRight />
-            </button>
-          </div>
-        </Popup>
-      )}
-    </>
-  );
-}
-export function Keyboard() {
-  const [active, set] = useState(0);
-  return (
-    <div className="keyboard">
-      <div className="keys" aria-label="技术栈">
-        {skills.map(([label], i) => (
-          <button
-            key={label}
-            aria-pressed={i === active}
-            onClick={() => set(i)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <p aria-live="polite">
-        <strong>{skills[active][0]}</strong> · {skills[active][1]}
-      </p>
-    </div>
   );
 }
