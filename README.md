@@ -1,6 +1,6 @@
 # Jason Shang · 尚家璇
 
-基于 [Techfolio](https://github.com/brittnebaila/techfolio) 的中文个人网站，沿用其 Next.js App Router、项目数据模型及静态详情路由，保留上游 MIT 许可证。个人资料、插画和简历为本网站专用内容。
+首页视觉和交互改编自 [Duong Phu Dong 的 Brutalist Portfolio](https://github.com/DongDuong2001/brutalist-portfolio-dong/tree/5a34e79f8c4c3db82e3e843c51ae3090cd37cf32)，沿用其黑红网格、档案式首屏、切角组件、移动导航和滚动文字。保留 [Techfolio](https://github.com/brittnebaila/techfolio) 的 Next.js App Router、项目数据模型及静态详情路由。两份上游 MIT 版权声明均见 LICENSE。个人资料、插画和简历为本网站专用内容。
 
 ## 本地运行
 
@@ -20,6 +20,7 @@
 | app/profile.ts | 联系方式、年龄、工作与实习经历、技能、教育和荣誉 |
 | app/projects/project-data.ts | 项目列表与详情，visible 设为 false 可以隐藏某项 |
 | app/ui.tsx | 主题、导航、联系窗口、相册与技能键盘 |
+| public/avatar-placeholder.svg | 首页临时头像。换照片时将正方形图片放在 public 下，修改 app/ui.tsx 中 Portrait 的图片路径和替代文本，并同步修改头像测试。 |
 | public/ | 站内插画与 resume.pdf |
 | scripts/sync-cv.mjs | 根据网站资料生成打印稿 resume.html 和黑白预览数据 references/cv.js |
 | scripts/print-cv.mjs | 用本机 Chrome 将打印稿导出为 public/resume.pdf |

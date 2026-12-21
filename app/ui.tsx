@@ -15,14 +15,21 @@ import {
   Mail,
   Check,
   Images,
+  House,
+  FolderKanban,
+  Boxes,
+  Milestone,
+  UserRound,
+  Download,
 } from "lucide-react";
 import { email, phone, skills } from "./profile";
 
 const navItems = [
-  { label: "首页", href: "#home" },
-  { label: "项目", href: "#projects" },
-  { label: "工作经历", href: "#experience" },
-  { label: "关于我", href: "#about" },
+  { label: "首页", href: "#home", icon: House },
+  { label: "项目", href: "#projects", icon: FolderKanban },
+  { label: "技能", href: "#skills", icon: Boxes },
+  { label: "经历", href: "#experience", icon: Milestone },
+  { label: "关于", href: "#about", icon: UserRound },
 ];
 
 function Popup({
@@ -86,7 +93,9 @@ export function Contact() {
           <p>想聊聊项目，欢迎给我打电话或写邮件。</p>
           <div className="contactInfo">
             <a href={"tel:" + phone.replaceAll(" ", "")}>{phone}</a>
-            <a className="email" href={"mailto:" + email}>{email}</a>
+            <a className="email" href={"mailto:" + email}>
+              {email}
+            </a>
           </div>
           <div className="actions">
             <a className="btn primary" href={"mailto:" + email}>
@@ -113,7 +122,8 @@ export function Header() {
         .filter(
           (item) =>
             (document.querySelector(item.href)?.getBoundingClientRect().top ??
-              Infinity) <= 130,
+              Infinity) <=
+            window.innerHeight * 0.35,
         )
         .pop();
       select(
@@ -129,14 +139,16 @@ export function Header() {
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("keydown", escape);
+    window.addEventListener("resize", update);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("keydown", escape);
+      window.removeEventListener("resize", update);
     };
   }, [path]);
   function theme() {
     const d = document.documentElement;
-    d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark";
+    d.dataset.theme = d.dataset.theme === "light" ? "dark" : "light";
     try {
       localStorage.setItem("theme", d.dataset.theme);
     } catch {}
@@ -145,14 +157,11 @@ export function Header() {
     <header>
       <div className="wrap bar">
         <Link className="logo" href="/#home" onClick={() => expand(false)}>
-          <svg viewBox="0 0 126 58" role="img" aria-label="Jason Shang">
-            <g fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M9 22C14 15 54 1 55 8C56 12 30 54 13 54C-2 54 15 32 41 28M41 28C52 25 58 21 56 20C51 17 36 34 41 36C45 38 54 26 57 22C50 35 54 38 69 21C78 11 64 18 69 24C80 36 56 40 64 32C67 29 78 28 84 22M86 21C82 18 74 33 79 34C85 36 93 17 86 21C82 24 91 28 99 19L92 32C99 24 109 15 107 21C100 37 108 29 122 19"/>
-            </g>
-          </svg>
+          <span>JASON</span>
+          <strong>SHANG</strong>
         </Link>
         <nav aria-label="主导航" className={expanded ? "open" : ""}>
-          {navItems.map(({ href, label }) => (
+          {navItems.map(({ href, label }, i) => (
             <a
               key={href}
               href={"/" + href}
@@ -163,9 +172,16 @@ export function Header() {
               }
               onClick={() => expand(false)}
             >
-              {label}
+              <small aria-hidden="true">0{i + 1}</small> {label}
             </a>
           ))}
+          <Link
+            className="menuContact"
+            href="/#contact"
+            onClick={() => expand(false)}
+          >
+            <small aria-hidden="true">06</small> 联系方式
+          </Link>
         </nav>
         <div className="tools">
           <button
@@ -177,6 +193,13 @@ export function Header() {
             <Moon className="moon" size={20} />
           </button>
           <Contact />
+          <a
+            className="btn primary chamfer"
+            href="/resume.pdf"
+            download="尚家璇-个人简历.pdf"
+          >
+            <Download size={16} /> 下载简历
+          </a>
           <button
             className="round menu"
             aria-label="导航菜单"
@@ -187,6 +210,23 @@ export function Header() {
           </button>
         </div>
       </div>
+      <nav className="tabs" aria-label="快捷导航">
+        {navItems.map(({ href, label, icon: Icon }) => (
+          <a
+            key={href}
+            href={"/" + href}
+            onClick={() => expand(false)}
+            aria-current={
+              (path === "/" ? section : "#projects") === href
+                ? "location"
+                : undefined
+            }
+          >
+            <Icon size={21} />
+            {label}
+          </a>
+        ))}
+      </nav>
     </header>
   );
 }
@@ -212,17 +252,17 @@ export function Portrait() {
   }, [wave]);
   return (
     <button
-      className="portrait"
+      className="portrait brackets"
       aria-label="向尚家璇打个招呼"
       onClick={() => setWave(true)}
     >
       <Image
         priority
         className="person"
-        src="/jason.webp"
-        width={1024}
-        height={1536}
-        alt="尚家璇的个人插画"
+        src="/avatar-placeholder.svg"
+        width={480}
+        height={480}
+        alt="临时头像，红色背景上的人物剪影"
       />
       {wave && <span role="status">你好呀！</span>}
     </button>
@@ -281,7 +321,6 @@ export function Keyboard() {
   const [active, set] = useState(0);
   return (
     <div className="keyboard">
-      <h3>技术栈</h3>
       <div className="keys" aria-label="技术栈">
         {skills.map(([label], i) => (
           <button

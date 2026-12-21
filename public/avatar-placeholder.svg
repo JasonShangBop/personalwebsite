@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" fill="none">
+  <title>临时头像 · 连帽衫剪影</title>
+  <defs>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#21040b"/>
+    </pattern>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path stroke="#eee" stroke-opacity=".24" d="M0 0V4"/>
+    </pattern>
+    <linearGradient id="red" x2=".2" y2="1">
+      <stop stop-color="#ff3d50"/><stop offset="1" stop-color="#b00624"/>
+    </linearGradient>
+    <radialGradient id="hood" cx=".35" cy=".3" r=".7">
+      <stop stop-color="#373738"/><stop offset="1" stop-color="#0c0c0e"/>
+    </radialGradient>
+    <path id="outline" d="M-8 492 18 394Q24 370 60 355L157 315 176 281 167 261Q133 158 158 112 181 69 245 69 320 68 330 142L318 239 303 282 321 315 416 354Q452 370 460 394L490 492Z"/>
+  </defs>
+  <path fill="url(#red)" d="M0 0H480V480H0Z"/>
+  <path fill="url(#dots)" opacity=".46" d="M0 0H480V480H0Z"/>
+  <g stroke="#ffd9d9" opacity=".55">
+    <circle cx="240" cy="240" r="216" stroke-dasharray="1 5"/>
+    <circle cx="240" cy="240" r="189" stroke-dasharray="92 5 12 5"/>
+    <path d="M240 0V480M0 240H480M40 140H440M40 340H440" opacity=".4"/>
+    <path stroke-width="2" d="M46 240H64M55 231V249M416 240H434M425 231V249M240 16V41"/>
+  </g>
+  <use href="#outline" fill="#09090a"/>
+  <path fill="#29292c" d="M166 192Q158 151 178 126 217 105 273 114L316 135 313 194 301 250 274 283 240 299 206 284 182 249Z"/>
+  <path fill="#151517" d="m181 220 26 48 34 16 49-22-17 21-33 17-34-16-25-34Z"/>
+  <path fill="#0a0a0c" d="m158 188-14-34 5 2-2-29 9 8 4-37 7 8 14-30 6 4 13-15 1 8 40-19-6 8 46-2-11 7 35 6-4 5 25 13-7 2 18 26-7 2 7 24-7-2-10 60-7-33-11-18-19-12 4 17-23-16-17 26 1-19-38 18 8-16-33 18-9 24-8 7Z"/>
+  <path stroke="#616163" stroke-width="2.5" d="m165 123 22-32-2 11 32-19m22-8 37 3-8 4 30 9m-96 30 22-16m66 0 19 22"/>
+  <path fill="#222225" d="M166 196Q146 180 157 217L174 241 175 209ZM313 202Q337 177 324 220L309 240Z"/>
+  <path fill="url(#hood)" d="M147 304Q125 300 98 315L75 354 17 394 0 480H480L461 394 407 354 383 319 334 300 305 279 285 323 241 366 184 317 174 280Z"/>
+  <path fill="#111114" d="m146 302 33-30-7 39 68 58-80-33-37-18Zm170-7 42 15-41 22-77 37 60-57 2-40Z"/>
+  <path stroke="#737375" stroke-width="3" d="m71 361 41-43 55-21m240 63-30-31-60-30M39 389l91-41 86 29m53 0 76-31 76 36"/>
+  <path fill="#09090b" d="m82 357 51 31-31-32 101 27-55 7 78 61-59-34 10 63H54Zm330 1-63 35 34-34-105 30 47 5-54 35 73-24-3 75h93Z"/>
+  <path stroke="#b5b5b8" stroke-width="3" d="m203 381-10 81m79-81 13 77"/>
+  <use href="#outline" fill="url(#hatch)" opacity=".35"/>
+  <path fill="#ff1f3d" d="M329 405h10l-12 21h-10zm15 0h10l-12 21h-10z"/>
+</svg>

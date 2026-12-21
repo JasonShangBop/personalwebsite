@@ -30,12 +30,12 @@ test("实习资料、技能键盘与联系信息完整", () => {
   assert.ok(skills.every(([label, text]) => label && text));
   assert.match(email, /^[^@ ]+@[^@ ]+\.[^@ ]+$/);
 });
-test("下载版简历、首屏插画和相册资源可用", () => {
+test("下载版简历、占位头像和相册资源可用", () => {
   assert.equal(
     readFileSync("public/resume.pdf").toString("ascii", 0, 5),
     "%PDF-",
   );
-  for (const name of ["ridges", "contour"])
+  for (const name of ["avatar-placeholder", "ridges", "contour"])
     assert.match(readFileSync("public/" + name + ".svg", "utf8"), /^<svg\b/);
   for (const name of ["jason", "court", "forest"])
     assert.equal(

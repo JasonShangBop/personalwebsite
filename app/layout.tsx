@@ -18,7 +18,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}",
+              "try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch{}",
           }}
         />
       </head>
@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Header />
         {children}
         <footer className="wrap">
-          <span>© 2026 Jason Shang</span>
+          <span>© 2026 JASON SHANG</span>
           <Contact />
           <a href="#top">
             回到顶部 <ArrowUp size={16} />
