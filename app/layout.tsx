@@ -25,6 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <Header />
         {children}
+        <div className="hazard" aria-hidden="true" />
         <footer className="wrap">
           <span>© 2026 JASON SHANG</span>
           <div className="footerActions">

@@ -83,6 +83,7 @@
 }
 
 .hazard {
+  height: 8px;
   background-image: repeating-linear-gradient(
     -45deg,
     var(--accent) 0 8px,
@@ -128,6 +129,10 @@ ol {
   margin: 0;
 }
 body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
   background: var(--bg);
   color: var(--ink);
   font:
@@ -333,18 +338,10 @@ header {
 body:has(> .home) {
   height: 100vh;
   height: 100dvh;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
 }
 .home {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) 8px;
-}
-.home + footer {
-  width: min(92%, 1376px);
-  border-top: 0;
-  padding-block: clamp(8px, 1.65dvh, 18px)
-    max(8px, 1.65dvh, env(safe-area-inset-bottom));
+  min-height: 0;
 }
 .hero {
   container-type: size;
@@ -420,7 +417,7 @@ summary {
   position: relative;
   isolation: isolate;
   width: min(43vw, 180px);
-  height: clamp(110px, 18cqh, 138px);
+  height: clamp(94px, 15.5cqh, 118px);
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
@@ -520,13 +517,6 @@ summary {
   letter-spacing: 0.015em;
   transform: skewX(-9deg) scaleX(1.1);
   margin-top: 4px;
-}
-.albumLabel {
-  color: var(--text);
-  font-size: 12px;
-  line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: 0.16em;
 }
 .reward {
   justify-content: space-between;
@@ -636,7 +626,6 @@ summary {
 }
 
 .routePage {
-  min-height: calc(100svh - var(--header) - 110px);
   padding-block: clamp(40px, 5vw, 76px) clamp(60px, 7.5vw, 118px);
 }
 .sectionTitle {
@@ -733,7 +722,7 @@ summary {
 }
 .job {
   display: grid;
-  grid-template-columns: 23% 1fr;
+  grid-template-columns: max(216px, 23%) minmax(0, 1fr);
   position: relative;
   border-left: 1px solid var(--line);
   padding: 0 0 44px 34px;
@@ -755,6 +744,51 @@ summary {
   margin-top: 4px;
   font-size: 14px;
 }
+.job h2 {
+  --mark-size: 1.36em;
+  --mark-gap: 0.52em;
+  display: flex;
+  align-items: center;
+  gap: var(--mark-gap);
+  margin-inline-start: calc(-1 * (var(--mark-size) + var(--mark-gap)));
+}
+.companyLogo {
+  --invert: 1;
+  flex: none;
+  width: var(--mark-size);
+  height: var(--mark-size);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  opacity: 0.86;
+  mix-blend-mode: screen;
+}
+[data-theme="light"] .companyLogo {
+  --invert: 0;
+  mix-blend-mode: multiply;
+}
+.companyLogo img {
+  width: 90%;
+  height: 90%;
+  object-fit: cover;
+  filter: brightness(0) invert(var(--invert));
+}
+/* Isolate the emblem from each horizontal logo, leaving the wordmarks out. */
+.companyLogo img[src$="csdn.png"] {
+  width: 100%;
+  height: 100%;
+  object-position: 17.3% center;
+  transform: scale(3.78);
+  filter: grayscale(1) brightness(0.565) contrast(13) invert(var(--invert));
+}
+.companyLogo img[src$="ucas.png"] {
+  width: 100%;
+  height: 100%;
+  object-position: left;
+  clip-path: circle(44% at 47% 50%);
+  transform: translateX(3%) scale(1.08);
+  filter: grayscale(1) contrast(2) invert(var(--invert));
+}
 .job strong {
   display: block;
   margin-top: 5px;
@@ -770,10 +804,11 @@ summary {
   font-weight: 650;
   font-size: 14px;
 }
-footer {
-  border-top: 1px solid var(--line);
+footer.wrap {
+  width: min(92%, 1376px);
   justify-content: space-between;
-  padding: 30px 0;
+  padding-block: clamp(8px, 1.65dvh, 18px)
+    max(8px, 1.65dvh, env(safe-area-inset-bottom));
   color: var(--muted);
   font-size: 14px;
 }
@@ -1000,7 +1035,7 @@ dialog:has(.viewer) .modal {
     padding: 16px;
   }
   .job {
-    grid-template-columns: 26% 1fr;
+    grid-template-columns: max(194px, 25%) minmax(0, 1fr);
   }
   .job > span {
     font-size: 12px;
@@ -1141,7 +1176,9 @@ dialog:has(.viewer) .modal {
     padding-left: 23px;
   }
   .job h2 {
-    margin-top: 8px;
+    margin: 8px 0 0;
+    font-size: clamp(17px, 4.6vw, 20px);
+    text-wrap: balance;
   }
   .works {
     grid-template-columns: 1fr;
@@ -1188,11 +1225,8 @@ dialog:has(.viewer) .modal {
   .modal .actions {
     justify-content: flex-start;
   }
-  footer {
+  footer.wrap {
     flex-wrap: wrap;
-    padding-bottom: calc(30px + env(safe-area-inset-bottom));
-  }
-  footer {
     font-size: 12px;
   }
   footer .footerActions {
@@ -1243,13 +1277,12 @@ dialog:has(.viewer) .modal {
     margin-top: 12px;
   }
   .albumLinks button {
-    height: 96px;
+    height: 82px;
     padding-block: 9px;
   }
   .albumLinks strong {
     font-size: 24px;
   }
-  .albumLabel,
   .reward b {
     font-size: 11px;
   }

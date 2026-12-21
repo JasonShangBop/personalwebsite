@@ -7,6 +7,7 @@ window.jasonCV = {
   "experience": [
     {
       "name": "CSDN",
+      "logo": "csdn.png",
       "project": "AtomGit 开发者平台",
       "date": "2026.07 — 至今",
       "text": "我独立开发了鸿蒙三方库索引平台。开发者可以按设备和 API 版本筛选依赖。压测时，40 个请求同时查询同一未缓存的库，只需向上游查询 1 次。",
@@ -31,6 +32,7 @@ window.jasonCV = {
     },
     {
       "name": "中国科学院大学化学物理研究所",
+      "logo": "ucas.png",
       "project": "RCESBot 科研辅助智能体",
       "date": "2026.04 — 2026.07",
       "text": "参与个人知识库和科研工具开发，帮助研究人员在多篇论文中定位原文、查找专利和核对 XRD 衍射分析结果。",
@@ -47,6 +49,7 @@ window.jasonCV = {
     },
     {
       "name": "美的集团",
+      "logo": "midea.ico",
       "project": "美擎采购 SRM 平台",
       "date": "2025.12 — 2026.02",
       "text": "负责采购申请、招标、合同审批、供应商准入和订单履约五个模块的页面开发与接口联调，参与维护美擎 SRM-UI 组件库。",
@@ -63,6 +66,7 @@ window.jasonCV = {
     },
     {
       "name": "牛卡福（Nucarf）网络科技有限公司",
+      "logo": "nucarf.ico",
       "project": "牛速通 AI 浏览器与牛小福 AI 对话",
       "date": "2025.06 — 2025.09",
       "text": "参与 Electron 浏览器的运单采集功能开发，用 Vue 3 独立开发牛小福对话页。用户可以在同一会话里继续追问。",

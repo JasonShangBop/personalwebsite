@@ -37,6 +37,23 @@ try {
       path,
     );
   }
+  async function footerLayout() {
+    return page.evaluate(() => {
+      const footer = document.querySelector("footer").getBoundingClientRect();
+      const stripe = document.querySelector(".hazard").getBoundingClientRect();
+      return [
+        footer.x,
+        footer.width,
+        footer.height,
+        stripe.width,
+        stripe.height,
+        Math.abs(footer.top - stripe.bottom) < 1,
+        Math.abs(
+          document.documentElement.scrollHeight - footer.bottom - scrollY,
+        ) < 1,
+      ];
+    });
+  }
   async function navigate(path) {
     await page.click('header nav a[href="' + path + '"]');
     await checkRoute(path);
@@ -165,25 +182,29 @@ try {
     await page.locator(".identity a, header [aria-haspopup=dialog]").count(),
     0,
   );
-  const finch = page.getByRole("button", { name: /FINCH.*生活记录/ });
-  const jeff = page.getByRole("button", { name: /JEFF.*宠物日常/ });
+  const finch = page.getByRole("button", { name: "FINCH", exact: true });
+  const jeff = page.getByRole("button", { name: "JEFF", exact: true });
   assert.equal(await page.locator(".albumLinks img").count(), 0);
   assert.deepEqual(await page.locator(".wanted").allTextContents(), [
     "WANTED",
     "WANTED",
   ]);
+  assert.doesNotMatch(
+    await page.locator(".albumLinks").innerText(),
+    /生活记录|宠物日常/,
+  );
   await finch.click();
   const viewer = page.getByRole("dialog", { name: "生活相册" });
   await viewer.locator('img[src="/album/life.webp"]').waitFor();
-  await viewer.getByText(/生活记录\s+1/).waitFor();
+  await viewer.getByText("1 / 2").waitFor();
   await page.keyboard.press("Escape");
   await jeff.click();
   await viewer.locator('img[src="/album/pet.webp"]').waitFor();
-  await viewer.getByText(/宠物/).waitFor();
+  await viewer.getByText("2 / 2").waitFor();
   await page.keyboard.press("ArrowLeft");
-  await viewer.getByText(/生活记录\s+1/).waitFor();
+  await viewer.getByText("1 / 2").waitFor();
   await viewer.getByRole("button", { name: "下一张" }).click();
-  await viewer.getByText(/宠物/).waitFor();
+  await viewer.getByText("2 / 2").waitFor();
   await page.keyboard.press("Escape");
   await viewer.waitFor({ state: "hidden" });
   await page.getByRole("button", { name: "向尚家璇打个招呼" }).click();
@@ -268,12 +289,29 @@ try {
       await page.locator("dialog .email").waitFor();
       await page.keyboard.press("Escape");
       await finch.click();
-      await viewer.getByText(/生活记录\s+1/).waitFor();
+      await viewer.getByText("1 / 2").waitFor();
       await page.keyboard.press("Escape");
     }
     await checkRoute("/");
+    const homeFooter = await footerLayout();
     await navigate("/work/");
     await page.locator(".job").first().waitFor();
+    const logos = page.locator(".companyLogo img");
+    assert.equal(await logos.count(), 4);
+    assert.equal(
+      await logos.evaluateAll(async (imgs) => {
+        await Promise.all(imgs.map((img) => img.decode()));
+        return new Set(imgs.map((img) => img.currentSrc)).size;
+      }),
+      4,
+    );
+    assert.deepEqual(await footerLayout(), homeFooter, "footer at " + width);
+    await page.locator(".job summary").first().click();
+    assert.deepEqual(
+      await footerLayout(),
+      homeFooter,
+      "expanded footer at " + width,
+    );
     if (projectsEnabled) {
       await navigate("/projects/");
       await page.locator(".project").first().waitFor();

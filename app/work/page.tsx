@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { experience } from "../profile";
 import { SectionTitle } from "../section-title";
 
@@ -12,7 +13,17 @@ export default function Work() {
           <article className="job" key={e.name}>
             <span>{e.date}</span>
             <div>
-              <h2>{e.name}</h2>
+              <h2>
+                <span className="companyLogo">
+                  <Image
+                    src={`/companies/${e.logo}`}
+                    alt=""
+                    width={32}
+                    height={32}
+                  />
+                </span>
+                <span>{e.name}</span>
+              </h2>
               <strong>{e.project}</strong>
               <p>{e.text}</p>
               <details>

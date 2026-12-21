@@ -40,7 +40,6 @@ export default function Home() {
   return (
     <main className="home">
       <Hero />
-      <div className="hazard" aria-hidden="true" />
     </main>
   );
 }

@@ -63,14 +63,12 @@ const photos = [
     src: "/album/life.webp",
     name: "FINCH",
     reward: "$1,024",
-    label: "生活记录",
     alt: "群山环绕的湖边小屋",
   },
   {
     src: "/album/pet.webp",
     name: "JEFF",
     reward: "$404",
-    label: "宠物日常",
     alt: "看向镜头的猫咪",
   },
 ];
@@ -86,7 +84,7 @@ export function Album() {
   return (
     <>
       <div className="albumLinks">
-        {photos.slice(0, 2).map(({ src, name, label, reward }, i) => (
+        {photos.slice(0, 2).map(({ src, name, reward }, i) => (
           <button
             className="chamfer"
             key={src}
@@ -97,7 +95,6 @@ export function Album() {
               WANTED
             </span>
             <strong>{name}</strong>
-            <span className="albumLabel">{label}</span>
             <span className="reward" aria-hidden="true">
               REWARD <b>{reward}</b>
             </span>
@@ -135,7 +132,7 @@ export function Album() {
                 <ArrowLeft size={19} />
               </button>
               <span aria-live="polite" aria-atomic="true">
-                {photo.label}　{index + 1} / {photos.length}
+                {index + 1} / {photos.length}
               </span>
               <button
                 className="round"
