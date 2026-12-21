@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none" stroke="#548a79" stroke-width="1">
+  <defs>
+    <path id="line" d="M872 -130C900 108 592 18 563 182S653 425 466 512 512 706 96 752Q-10 769-61 900"/>
+    <g id="band">
+      <use href="#line"/>
+      <use href="#line" transform="translate(12 12)"/>
+      <use href="#line" transform="translate(24 24)"/>
+      <use href="#line" transform="translate(36 36)"/>
+      <use href="#line" transform="translate(48 48)"/>
+    </g>
+  </defs>
+  <use href="#band" transform="translate(-180 -180)"/>
+  <use href="#band" transform="translate(-120 -120)"/>
+  <use href="#band" transform="translate(-60 -60)"/>
+  <use href="#band"/>
+  <use href="#band" transform="translate(60 60)"/>
+  <use href="#band" transform="translate(120 120)"/>
+  <use href="#band" transform="translate(180 180)"/>
+  <use href="#band" transform="translate(240 240)"/>
+  <use href="#band" transform="translate(300 300)"/>
+</svg>
